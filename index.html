@@ -1,0 +1,712 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>MANILA</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="28c8623c-a9aa-80ed-8454-c427a205f0ed" class="page sans"><header><h1 class="page-title">MANILA</h1><p class="page-description"></p></header><div class="page-body"><p id="28c8623c-a9aa-8033-a6c1-f83785a9aaad" class=""><strong>OPENSTACK ECOSYSTEM AND THE MANILA PROJECT</strong></p><p id="28c8623c-a9aa-80c9-809c-f197168f3507" class=""><strong>OPENSTACK</strong></p><p id="28c8623c-a9aa-80c0-a5f8-ed0c20cb5cb8" class="">OpenStack is an open-source cloud computing platform used to manage both public and private clouds. The OpenStack platform is made up of several interrelated components that control diverse, multi-vendor hardware pools of processing power, storage and networking resources. Users manage it either through a web-based dashboard, command-line tools or through RESTful api services.</p><p id="28c8623c-a9aa-80d6-b931-c3ed0b50a834" class=""><strong>THE OPENSTACK COMPONENTS.</strong><br/>OpenStack&#x27;s architecture is made up of many open source projects. There are 6 stable core services and other optional/advanced services that extend OpenStack for specific use cases or some still in developmental maturity. The 6 core services are:<br/>Nova : OpenStack compute<br/>Neutron:  Neutron connects the networks across other OpenStack services<br/>Swift: object storage services<br/>Cinder: persistent block storage<br/>Keystone: authentication and authorization<br/>Glance: Stores and retrieves VM disk images</p><p id="28c8623c-a9aa-80c0-b7ad-f6677c1e6756" class=""><strong>MANILA</strong></p><p id="28c8623c-a9aa-80d3-ae12-fd2e67edd985" class="">Manila is derived from the Cinder project. Cinder focuses on providing block-level storage, That means storage volumes are attached to individual instances. Manila was created to address the need for shared network based file storage that can be accessed simultaneously by multiple instances.</p><p id="28c8623c-a9aa-8022-892b-eabdd8ef1b82" class="">End users can access the Manila Shared File Systems Services in two main ways:</p><ul id="28c8623c-a9aa-809d-81b1-d877542dd284" class="bulleted-list"><li style="list-style-type:disc">Through the Manila UI (Horizon Plugin)</li></ul><ul id="28c8623c-a9aa-8035-8b5b-de441ce91703" class="bulleted-list"><li style="list-style-type:disc">Through CLI or API</li></ul><p id="28c8623c-a9aa-809c-b4a7-e43eb2f4f14f" class=""><strong>HORIZON</strong></p><p id="28c8623c-a9aa-80e7-80c0-d84a7068f1f4" class="">horizon provides a web based user interface to OpenStack services. It provides a graphical user interface for administrators and users to manage the various services and resources within an OpenStack cloud environment.</p><p id="28c8623c-a9aa-805a-b8f4-d46c70d80c99" class=""><strong>MANILA UI</strong></p><p id="28c8623c-a9aa-8077-b845-f48ee1d48337" class="">Manila integrates with Horizon, the OpenStack Dashboard, like a plugin. Once installed it adds a “Shared File Systems” section to the dashboard menu.</p><p id="28c8623c-a9aa-80ce-8268-f6ccc6ed8a8e" class="">With this interface, end users can perform same tasks as through CLI but now with an easier visual dashboard. Some of the uses are:</p><ul id="28c8623c-a9aa-8090-b4c0-f70319847245" class="bulleted-list"><li style="list-style-type:disc">Create share networks.</li></ul><ul id="28c8623c-a9aa-8009-a5ef-e7756e92367d" class="bulleted-list"><li style="list-style-type:disc">Manage access rules.</li></ul><ul id="28c8623c-a9aa-80f9-ad44-e52d892e2537" class="bulleted-list"><li style="list-style-type:disc">Delete or resize shares</li></ul><ul id="28c8623c-a9aa-804b-92c6-c2e278bd37d5" class="bulleted-list"><li style="list-style-type:disc">Monitor share status</li></ul><p id="28c8623c-a9aa-8028-bd51-c2972cb8082c" class="">
+</p><p id="28c8623c-a9aa-80a2-90b7-e5ccee297b91" class="">REFERENCES</p><p id="28c8623c-a9aa-802e-a727-dc8c7feea3cf" class="">1.<a href="https://docs.openstack.org/manila/latest/">https://docs.openstack.org/manila/latest/</a></p><p id="28c8623c-a9aa-80c3-80f7-e2d36de1827b" class="">2.<a href="https://stfc-cloud-docs.readthedocs.io/en/latest/Manila/usage.html">https://stfc-cloud-docs.readthedocs.io/en/latest/Manila/usage.html</a></p><p id="28c8623c-a9aa-809b-b868-e7fe1cccd5de" class="">3. <a href="https://openmetal.io/docs/glossary/what-is-openstack-horizon/">https://openmetal.io/docs/glossary/what-is-openstack-horizon/</a></p><p id="28c8623c-a9aa-802d-b328-f39c4fce4637" class="">4.<a href="https://en.wikipedia.org/wiki/OpenStack">https://en.wikipedia.org/wiki/OpenStack</a></p><p id="28c8623c-a9aa-80be-88f9-c8f95be8e1f0" class="">
+</p><p id="28d8623c-a9aa-8092-8d76-dc252ba3e93e" class=""><strong>GERRIT</strong><br/>Gerrit is a web-based code review tool built on top of the git source code management system. Many open-source(and so OpenStack) projects use it to manage how contributions get reviewed and merged.<br/><strong>THE FLOW OF A CHANGE.</strong></p><table id="28d8623c-a9aa-8041-ad57-ffc62956f1cd" class="simple-table"><tbody><tr id="28d8623c-a9aa-80e7-9e60-c29895f9a7c6"><td id="vazt" class="" style="width:50px">Step</td><td id="Sau=" class="" style="width:139px">Tool</td><td id="glbe" class="" style="width:210px">Purpose</td></tr><tr id="28d8623c-a9aa-8042-be5e-e10c93c130cf"><td id="vazt" class="" style="width:50px">1</td><td id="Sau=" class="" style="width:139px">Git</td><td id="glbe" class="" style="width:210px">You write your code and commit locally</td></tr><tr id="28d8623c-a9aa-808a-8238-cb8446319333"><td id="vazt" class="" style="width:50px">2</td><td id="Sau=" class="" style="width:139px">Gerrit</td><td id="glbe" class="" style="width:210px">You then submit your change to be reviewed by others</td></tr><tr id="28d8623c-a9aa-80f1-9095-fc8c828398be"><td id="vazt" class="" style="width:50px">3</td><td id="Sau=" class="" style="width:139px">Zuul CI</td><td id="glbe" class="" style="width:210px">Runs automatic tests on your change</td></tr><tr id="28d8623c-a9aa-8051-a6aa-e8180362fc50"><td id="vazt" class="" style="width:50px">4</td><td id="Sau=" class="" style="width:139px">Reviewers(human)</td><td id="glbe" class="" style="width:210px">Approve or request changes</td></tr><tr id="28d8623c-a9aa-80e6-951a-c14dce39984c"><td id="vazt" class="" style="width:50px">5</td><td id="Sau=" class="" style="width:139px">Gerrit</td><td id="glbe" class="" style="width:210px">Merges your change</td></tr></tbody></table><p id="28d8623c-a9aa-80a5-94d4-c7bfd47da346" class=""><strong>MORE ABOUT THE REVIEWERS</strong></p><p id="28d8623c-a9aa-8016-aab3-fc78bf0e6699" class="">Code review is someone looking at the code, ensuring it meets the project guidelines, intent etc. </p><p id="28d8623c-a9aa-808b-a2b8-e0e29e044da0" class=""><strong>CODE REVIEW SCORES</strong></p><p id="28d8623c-a9aa-8006-af99-d90c08c9326b" class="">Once the reviewer has looked over the changes and needs to complete reviewing the submission. They click  the review button which allows the to  enter a code review label and message.</p><p id="28d8623c-a9aa-806b-be21-df1041d4d914" class=""><strong>CODE REVIEW LABEL</strong></p><p id="28d8623c-a9aa-8067-96cb-f3958071bb62" class="">This a vote the reviewer gives for your work. +2 or -2 levels are allowing or blocking the change. +1 or -1 level are just an opinion. in order for a change to be accepted it must have at least one +2 and no -2 votes. 0 is a neutral / no review.</p><p id="28d8623c-a9aa-807b-8c93-e0c6b0bb70cb" class=""><strong>AFTER REVIEW</strong></p><p id="28d8623c-a9aa-809b-990b-e323040a0abd" class="">After you submit your change (patchset), Gerrit waits for two main signals.</p><ol type="1" id="28d8623c-a9aa-8081-bb27-de3b67184437" class="numbered-list" start="1"><li>Human approval: <ul id="28d8623c-a9aa-809a-a859-ead1b6645097" class="bulleted-list"><li style="list-style-type:disc">At least one core reviewer gives a +2</li></ul><ul id="28d8623c-a9aa-8097-b178-e0f8f53cb953" class="bulleted-list"><li style="list-style-type:disc">Other reviewers may give +1s or comments</li></ul></li></ol><ol type="1" id="28d8623c-a9aa-804a-ac43-c314a65e0ee2" class="numbered-list" start="2"><li>Automated verification.<ul id="28d8623c-a9aa-8065-a764-f5ebbd1afc3d" class="bulleted-list"><li style="list-style-type:disc">Zuul CI runs a full set of tests.</li></ul><ul id="28d8623c-a9aa-80a1-925e-de734e084000" class="bulleted-list"><li style="list-style-type:disc">When successful, Gerrit adds a verified +1 label automatically</li></ul></li></ol><p id="28d8623c-a9aa-8029-8ab6-d6bf4af6cf0a" class="">So code review +2 and verified +1, Gerrit automatically merges your change to the main branch.</p><p id="28d8623c-a9aa-8006-8413-eb6314bd2948" class="">
+</p><p id="28d8623c-a9aa-80ee-af22-d1d8170e2ae7" class=""><strong>LEARNING THE GERRIT WORKFLOW IN THE OPENDEV SANDBOX</strong></p><p id="28d8623c-a9aa-8010-a9ea-f3c99adb6715" class="">Before that some key terms are important.</p><p id="28d8623c-a9aa-80ef-9623-ffcfc7dc6c10" class=""><strong>OpenDev.</strong> OpenDev is the collaborative development platform that hosts code for OpenStack. It is like GitHub but for OpenStack.</p><p id="28d8623c-a9aa-801c-83cc-c55fa4962cd6" class=""><strong>Launchpad</strong>. It is a user identity and project management system used by Ubuntu and OpenStack. It is important for developer identity and how you log in to Gerrit.</p><p id="28d8623c-a9aa-805b-b1f5-cee3a19e66c0" class=""><strong>Ubuntu One</strong>. A single sign-on (SSO) service that Launchpad uses for authentication. It is like “sign in with google” but for Ubuntu ecosystem.</p><p id="28d8623c-a9aa-8010-85ee-f1534a7c54af" class=""><strong>Git.</strong> Version control system for tracking code changes.</p><p id="28d8623c-a9aa-80aa-90ba-dcde4382b1b6" class="">And finally Gerrit the code review platform for OpenDev projects.</p><p id="28d8623c-a9aa-8037-8405-e7d274348c38" class=""><strong>MY EXPERIENCE WITH LEARNING THE GERRIT WORKFLOW</strong></p><p id="28d8623c-a9aa-8076-b604-c6f3ab1b47e8" class="">My targets for this practice are to:<div class="indented"><ul id="28d8623c-a9aa-80f2-9afe-eb4fd86d2dcf" class="bulleted-list"><li style="list-style-type:disc">learn how to make and submit a patch.</li></ul><ul id="28d8623c-a9aa-80b4-9dfb-d66ac2ac51a9" class="bulleted-list"><li style="list-style-type:disc">how Gerrit handles my submission</li></ul><ul id="28d8623c-a9aa-80bc-9da0-f0625a9abc3f" class="bulleted-list"><li style="list-style-type:disc">How to update or abandon my patch</li></ul></div></p><p id="28d8623c-a9aa-808e-bac6-e09360d3c9de" class="">I realize before starting the practice, I need:</p><ol type="1" id="28d8623c-a9aa-801c-b84d-eac9f91a36cb" class="numbered-list" start="1"><li>git and git-review installed</li></ol><ol type="1" id="28d8623c-a9aa-806a-adb1-cfd0b034b18e" class="numbered-list" start="2"><li>Launchpad account for Gerrit login</li></ol><ol type="1" id="28d8623c-a9aa-80e9-ba90-d9c55e25e699" class="numbered-list" start="3"><li>Decided on Code environment. Terminal only eg with vim  or vs code + terminal. (I am a beginner and decided for vs code + in terminal).</li></ol><p id="28d8623c-a9aa-80e9-844c-d34365added5" class=""><strong>STEPS</strong></p><ol type="1" id="28d8623c-a9aa-8033-bfad-e34cd4f9f43b" class="numbered-list" start="1"><li>I installed git and git-review by running. <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28d8623c-a9aa-80b5-b085-f1f8f9a7b0e6" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">sudo apt install git git-review -y</code></pre></li></ol><ol type="1" id="28d8623c-a9aa-809c-852e-d3ee89457c5b" class="numbered-list" start="2"><li>I then signed up to Launchpad, selecting no ubuntu one account. <p id="28d8623c-a9aa-80af-a934-dc85692356d5" class=""><a href="https://login.launchpad.net/5G9iBriQ4bN1UxFP/verify/denverbaraka@gmail.com">https://login.launchpad.net/</a></p></li></ol><ol type="1" id="28d8623c-a9aa-8039-9020-d7e8cfbbf0e9" class="numbered-list" start="3"><li>The next step is to setup SSH key. This way I can have a secure access to the remote servers without having to retype a password every time.<ol type="a" id="28d8623c-a9aa-80d0-a5aa-c44d56a35fc8" class="numbered-list" start="1"><li>Check if I already have an SSH key<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28d8623c-a9aa-8092-bf1b-c87b48180665" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">ls ~/.ssh/id_rsa.pub</code></pre><p id="28d8623c-a9aa-8020-830d-c5d9ade5636c" class="">I get an error no such file. So I don’t have an SSH key</p></li></ol><ol type="a" id="28d8623c-a9aa-8076-b903-c40a8e523749" class="numbered-list" start="2"><li>Generate a new SSH key with the email I used for launchpad.<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28d8623c-a9aa-8079-908e-c88c688e6866" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">ssh-keygen -t rsa -b 4096 -C &quot;my email&quot;</code></pre></li></ol><ol type="a" id="28d8623c-a9aa-8031-9fe2-d8e50422e1d8" class="numbered-list" start="3"><li>Copy my public key. I confirmed the keys were created with <p id="28d8623c-a9aa-80e7-a5d1-c162100ce897" class="">ls ~/.ssh/ </p><p id="28d8623c-a9aa-8051-8052-ce27d3cb8243" class="">There was a private and public key. I then cat the public key and copied the output.</p></li></ol><ol type="a" id="28d8623c-a9aa-800a-be3e-c872226dfccb" class="numbered-list" start="4"><li>Go to Gerrit, sign in using Launchpad credentials and same username. Then navigate to settings, SSH public keys and paste the id_rsa.pub public key.</li></ol><ol type="a" id="28d8623c-a9aa-8092-9698-f0230f8396e5" class="numbered-list" start="5"><li>Test connection with<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28d8623c-a9aa-80f0-91ac-fce8c46396ba" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">ssh -p 29418 your-username@review.opendev.org</code></pre><p id="28d8623c-a9aa-809e-80d1-c3c15d68309b" class="">You should see “welcome to Gerrit Code Review”</p></li></ol></li></ol><ol type="1" id="28d8623c-a9aa-801a-b91f-f310c13a67c2" class="numbered-list" start="4"><li>I then cloned the sandbox repo and cd into the repo.<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28d8623c-a9aa-80bb-98b8-f7c7b6651e7b" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">git clone https://opendev.org/opendev/sandbox
+cd sandbox</code></pre></li></ol><ol type="1" id="28d8623c-a9aa-8020-9776-f4a9da50b40c" class="numbered-list" start="5"><li>The next step was to configure git with the same credentials I used for Gerrit (Launchpad)<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28d8623c-a9aa-803f-a565-f884447e02bc" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">git config user.name &quot; &quot;
+git config user.email &quot; &quot;
+git config core.editor &quot;code --wait&quot;</code></pre></li></ol><ol type="1" id="28d8623c-a9aa-80fa-9571-d8a3d1f18a27" class="numbered-list" start="6"><li>I then configured git-review so that it knows about Gerrit.<br/><code>git review -s</code></li></ol><ol type="1" id="28d8623c-a9aa-80be-a718-c2ed981c476a" class="numbered-list" start="7"><li>I then branched out from the master branch, created a file with some content, staged my only that file with git add. </li></ol><ol type="1" id="28d8623c-a9aa-8037-82b8-f769e9fef534" class="numbered-list" start="8"><li>On git commit , a tab for the commit message opened so i could edit the commit message. I then submitted my first patch to gerrit.<br/><figure id="28d8623c-a9aa-8091-9420-e67c6ffc20f6" class="image"><a href="MANILA%2028c8623ca9aa80ed8454c427a205f0ed/image.png"><img style="width:449.2837829589844px" src="MANILA%2028c8623ca9aa80ed8454c427a205f0ed/image.png"/></a></figure><p id="28d8623c-a9aa-80dc-a3f2-ec6a6380b786" class="">here is the link for my first change submitted for review <a href="https://review.opendev.org/c/opendev/sandbox/+/963812">https://review.opendev.org/c/opendev/sandbox/+/963812</a> </p></li></ol><p id="28d8623c-a9aa-8050-b130-cd0692b9fa63" class=""><strong> SECOND PATCH</strong></p><ol type="1" id="28d8623c-a9aa-8015-81dc-e6ea10733d3f" class="numbered-list" start="9"><li>On the same git branch, I made a second file, my_2nd_README.md.  I then staged only this file with git add. But to submit the new patchset to the same change I used,<br/><code>git commit -a --amend</code> <figure id="28d8623c-a9aa-805d-8b1a-c88d9bba97a9" class="image"><a href="MANILA%2028c8623ca9aa80ed8454c427a205f0ed/image%201.png"><img style="width:419.2702941894531px" src="MANILA%2028c8623ca9aa80ed8454c427a205f0ed/image%201.png"/></a></figure><p id="28d8623c-a9aa-80da-a171-ec8194533e61" class="">Link for second patch</p><p id="28d8623c-a9aa-80c7-b4b6-e87e1d6be86a" class=""><a href="https://review.opendev.org/c/opendev/sandbox/+/963812">https://review.opendev.org/c/opendev/sandbox/+/963812</a></p><figure id="28d8623c-a9aa-8079-b377-e2871bd87bbf" class="image"><a href="MANILA%2028c8623ca9aa80ed8454c427a205f0ed/image%202.png"><img style="width:681.9865112304688px" src="MANILA%2028c8623ca9aa80ed8454c427a205f0ed/image%202.png"/></a></figure><p id="28d8623c-a9aa-80c3-94f6-f472beac9aaf" class="">I can abandon the change by using the abandon button.</p></li></ol><p id="28d8623c-a9aa-808f-9b71-f5ee435fb586" class="">This was a good introduction to the Gerrit workflow and can’t wait to make a real contribution.</p><p id="28d8623c-a9aa-806f-8269-f2e9dca49016" class=""><strong>FINDING AN ISSUE TO WORK ON</strong></p><p id="28d8623c-a9aa-8042-93fe-ce4389c04f8d" class="">So I went through the issues listed on:<div class="indented"><p id="28d8623c-a9aa-8038-b987-f732f21bfe79" class=""><a href="https://bugs.launchpad.net/manila/+bugs?field.tag=low-hanging-fruit">https://bugs.launchpad.net/manila/+bugs?field.tag=low-hanging-fruit</a></p><p id="28d8623c-a9aa-8083-8e94-c7c2a1483ce5" class=""><a href="https://bugs.launchpad.net/python-manilaclient/+bugs?field.tag=low-hanging-fruit">https://bugs.launchpad.net/python-manilaclient/+bugs?field.tag=low-hanging-fruit</a></p><p id="28d8623c-a9aa-80a0-bdbc-eaffe30f3041" class=""><a href="https://bugs.launchpad.net/manila-ui/+bugs?field.tag=low-hanging-fruit">https://bugs.launchpad.net/manila-ui/+bugs?field.tag=low-hanging-fruit</a></p></div></p><p id="28d8623c-a9aa-805b-8b76-f31ea9be0b49" class="">I skipped issues with <mark class="highlight-blue"><mark class="highlight-blue_background">IN PROGRESS  </mark></mark><mark class="highlight-default"><mark class="highlight-default_background">and those that are </mark></mark><mark class="highlight-blue"><mark class="highlight-blue_background"> assigned</mark></mark></p><p id="28d8623c-a9aa-8065-9159-c1eebfa591c5" class="">I finally felt I could work on this issue</p><p id="28d8623c-a9aa-80ed-a13c-f8f051f8b996" class=""><a href="https://bugs.launchpad.net/python-manilaclient/+bug/1898313">https://bugs.launchpad.net/python-manilaclient/+bug/1898313</a></p><p id="28d8623c-a9aa-80a5-adad-e389d495db33" class="">Details about it </p><figure id="28d8623c-a9aa-8039-90d1-fae49f0eb195" class="image"><a href="MANILA%2028c8623ca9aa80ed8454c427a205f0ed/image%203.png"><img style="width:587.2838134765625px" src="MANILA%2028c8623ca9aa80ed8454c427a205f0ed/image%203.png"/></a></figure><p id="28d8623c-a9aa-809d-a202-e5a4188a0429" class="">I then went to the docs on contribution guide, And from the project structure I see there are three distinct components. <a href="https://docs.openstack.org/python-manilaclient/latest/contributor/contributing.html">https://docs.openstack.org/python-manilaclient/latest/contributor/contributing.html</a></p><p id="28d8623c-a9aa-8088-a25f-f804ee774279" class="">manilaclient SDK, manilaclient shell and OpenStack client shell. So I am not sure which component is affected by this issue. My guess and slight research is the manilaclient shell and propably the manilaclient SDK.</p><p id="28d8623c-a9aa-809e-a9aa-f9a663113daa" class="">YOUR SUPPORT,</p><p id="28d8623c-a9aa-80df-b074-c0c66839839c" class="">so briefly I may need help on these,</p><ol type="1" id="28d8623c-a9aa-80fc-afba-eef843c2f8d6" class="numbered-list" start="1"><li>Whether the project is the right pick. I see it started from 2020 , Someone worked on it. Has been labeled new and is open again to be assigned.</li></ol><ol type="1" id="28d8623c-a9aa-80c2-b1bb-f16d253aeb21" class="numbered-list" start="2"><li>Setting up my environment. What components to clone and maybe a little guide.</li></ol><ol type="1" id="28d8623c-a9aa-809b-8321-eb1f0d2716e9" class="numbered-list" start="3"><li>Any further suggestion</li></ol><p id="28d8623c-a9aa-8027-bc6c-f11feaa0bbda" class="">THANK YOU </p><p id="28d8623c-a9aa-80d7-b135-dd0168caa970" class="">DENVER BARAKA</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
